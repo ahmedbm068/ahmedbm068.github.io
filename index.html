@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Ben Masseoud — AI Engineer</title>
+<meta name="description" content="AI Engineer working on retrieval, fine-tuning and agent systems — and the evaluation that tells you whether they actually work.">
+<meta name="author" content="Ahmed Ben Masseoud">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ahmed Ben Masseoud — AI Engineer">
+<meta property="og:description" content="Retrieval, fine-tuning and agent systems, with the evaluation that proves they work.">
+<meta property="og:url" content="https://ahmedbm068.github.io/">
+<meta name="twitter:card" content="summary">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Serif:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 2v12M3 6h10M3 10h10' stroke='%231D5D4E' stroke-width='1.8' fill='none'/></svg>">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="shell">
+    <a class="wordmark" href="#top">ABM</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO: a claim, immediately grounded ============ -->
+<section class="hero shell" id="top">
+  <p class="eyebrow rise" style="--d:0ms">Ahmed Ben Masseoud — AI Engineer — Tunis</p>
+
+  <h1 class="hero__claim rise" style="--d:80ms">
+    I build AI systems that can <em>prove what they say</em>.
+  </h1>
+
+  <p class="lede hero__sub rise" style="--d:160ms">
+    Retrieval, fine-tuning and agent systems — and the evaluation that tells you
+    whether they actually work. Most recently a legal RAG platform for a law firm
+    in Cologne, where the interesting problem was not answering questions but
+    proving the answers were grounded.
+  </p>
+
+  <div class="hero__meta eyebrow rise" style="--d:220ms">
+    <span><i class="dot"></i>Available now</span>
+    <span>Open to relocation</span>
+    <span>Engineering degree, 2026</span>
+  </div>
+
+  <div class="evidence rise" style="--d:300ms; margin-top: clamp(2.5rem, 6vw, 4rem)">
+    <p class="evidence__label eyebrow">
+      <svg class="turnstile" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v12M3 6h10M3 10h10"/></svg>
+      Evidence
+    </p>
+
+    <div class="evidence__row">
+      <p class="evidence__figure"><span class="was">0.60</span><span class="arrow">→</span>0.88</p>
+      <div>
+        <p class="evidence__what">Recall@1 on a fine-tuned legal re-ranker</p>
+        <p class="evidence__source">37,304 query–passage pairs · 934 held-out questions · nDCG@10 0.82 → 0.95</p>
+      </div>
+    </div>
+
+    <div class="evidence__row">
+      <p class="evidence__figure">91.9%</p>
+      <div>
+        <p class="evidence__what">of hallucinations caught before reaching a user</p>
+        <p class="evidence__source">Multilingual DeBERTa NLI verifier · 100% specificity · zero false alarms on grounded answers</p>
+      </div>
+    </div>
+
+    <div class="evidence__row">
+      <p class="evidence__figure">3</p>
+      <div>
+        <p class="evidence__what">custom models trained and shipped to production</p>
+        <p class="evidence__source">Re-ranker, NLI faithfulness verifier, outcome predictor — behind an agentic intent router</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="band shell" id="work">
+  <div class="band__head">
+    <h2>Selected work</h2>
+    <p class="eyebrow">Four projects</p>
+  </div>
+
+  <div class="work">
+
+    <!-- LEXINGTON -->
+    <article class="project rise">
+      <div class="project__head">
+        <p class="eyebrow">LEXINGTON.ai · Cologne · 2026</p>
+        <p class="eyebrow">Flagship</p>
+      </div>
+      <h3>A legal RAG platform lawyers can audit</h3>
+      <p class="project__body">
+        Built during my end-of-studies internship at the Dr. Christof W. Miseré law
+        firm, and now being developed toward a startup. Lawyers query their own case
+        corpus in natural language and get answers with citations they can check —
+        which only works if the citations are real.
+      </p>
+      <p class="project__body">
+        Full-stack FastAPI and React on PostgreSQL/pgvector, with multi-agent ReAct
+        workflows, a multi-modal ingestion pipeline handling OCR and audio, and strict
+        PII redaction. After lawyers at the firm started using it, I expanded the legal
+        corpora, added an agentic mode for open-ended tasks, and built the client portal.
+      </p>
+
+      <div class="note">
+        <span class="note__tag">
+          <svg class="turnstile" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-0.08em"><path d="M3 2v12M3 6h10M3 10h10"/></svg>
+          The part I care about
+        </span>
+        Release is gated on trust, not just tests. The CI/CD pipeline blocks any
+        deployment that regresses the verification layer — so a change that makes the
+        model more fluent but less grounded cannot ship.
+      </div>
+
+      <div class="evidence">
+        <div class="evidence__row">
+          <p class="evidence__figure"><span class="was">0.60</span><span class="arrow">→</span>0.88</p>
+          <div>
+            <p class="evidence__what">Recall@1, cross-encoder re-ranker</p>
+            <p class="evidence__source">MiniLM fine-tuned on 37,304 pairs · evaluated on 934 held-out questions</p>
+          </div>
+        </div>
+        <div class="evidence__row">
+          <p class="evidence__figure">91.9%</p>
+          <div>
+            <p class="evidence__what">hallucination catch rate at 100% specificity</p>
+            <p class="evidence__source">DeBERTa NLI verifier across 4 languages, checking each claim against its cited evidence</p>
+          </div>
+        </div>
+      </div>
+
+      <ul class="stack">
+        <li>FastAPI</li><li>React</li><li>PostgreSQL/pgvector</li><li>DeBERTa</li>
+        <li>ReAct agents</li><li>OCR</li><li>Docker</li><li>Stripe</li><li>n8n</li>
+      </ul>
+
+      <div class="project__links">
+        <span class="link link--muted">Private — client work</span>
+      </div>
+    </article>
+
+    <!-- PUBMED -->
+    <article class="project rise">
+      <div class="project__head">
+        <p class="eyebrow">Open source · 2026</p>
+        <p class="eyebrow">Python</p>
+      </div>
+      <h3>Hybrid semantic search over PubMed</h3>
+      <p class="project__body">
+        Search across 17,500 PubMed clinical-trial abstracts, fusing a fine-tuned MiniLM
+        bi-encoder with BM25. The lexical half is implemented directly on scipy sparse
+        matrices, so a query is one matrix–vector product rather than a Python loop.
+      </p>
+
+      <div class="note">
+        <span class="note__tag">
+          <svg class="turnstile" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-0.08em"><path d="M3 2v12M3 6h10M3 10h10"/></svg>
+          What the eval actually showed
+        </span>
+        Building the evaluation harness revealed the validation set was measuring the
+        wrong thing: every query was a verbatim sentence lifted from its own gold
+        document, which rewards keyword overlap rather than semantic matching. I set the
+        fusion weight to 0.5 instead of the 0.3 that maximises that benchmark —
+        deliberately not tuning to a measurement I had just shown was flawed.
+      </div>
+
+      <div class="evidence">
+        <div class="evidence__row">
+          <p class="evidence__figure">23 ms</p>
+          <div>
+            <p class="evidence__what">warm hybrid query, on CPU</p>
+            <p class="evidence__source">17,500 documents · 384-d embeddings · FAISS inner-product index</p>
+          </div>
+        </div>
+      </div>
+
+      <ul class="stack">
+        <li>PyTorch</li><li>sentence-transformers</li><li>FAISS</li><li>BM25</li>
+        <li>FastAPI</li><li>Docker</li><li>pytest</li>
+      </ul>
+
+      <div class="project__links">
+        <a class="link" href="https://github.com/ahmedbm068/semantic_search_pubmed">View on GitHub</a>
+      </div>
+    </article>
+
+    <!-- JOB FINDER -->
+    <article class="project rise">
+      <div class="project__head">
+        <p class="eyebrow">Open source · 2026</p>
+        <p class="eyebrow">Python</p>
+      </div>
+      <h3>An agentic pipeline that will not invent your CV</h3>
+      <p class="project__body">
+        Finds AI/ML postings, tailors a one-page CV to each, scores the result against a
+        deterministic gate — keyword coverage, ATS-parseability, quantified achievements,
+        factual consistency — and revises while it is still weak. Postings that are
+        disqualifying get screened out before any tokens are spent on them.
+      </p>
+
+      <div class="note">
+        <span class="note__tag">
+          <svg class="turnstile" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-0.08em"><path d="M3 2v12M3 6h10M3 10h10"/></svg>
+          Grounding, again
+        </span>
+        Every claim in every generated CV must trace back to a fact in a single canonical
+        profile file. A fact-consistency checker rejects any output containing a claim it
+        cannot ground — the same discipline as the NLI verifier, applied to my own résumé.
+      </div>
+
+      <ul class="stack">
+        <li>Python</li><li>LLM orchestration</li><li>Deterministic scoring</li><li>YAML-as-source-of-truth</li>
+      </ul>
+
+      <div class="project__links">
+        <a class="link" href="https://github.com/ahmedbm068/job-finder">View on GitHub</a>
+      </div>
+    </article>
+
+    <!-- BALLOUCHI -->
+    <article class="project rise">
+      <div class="project__head">
+        <p class="eyebrow">Open source · 2025</p>
+        <p class="eyebrow">TypeScript</p>
+      </div>
+      <h3>Tunisian classifieds, scraped and served</h3>
+      <p class="project__body">
+        Extracts real-estate and vehicle listings from Ballouchi.com into Supabase,
+        exposed through a REST API and a responsive dashboard, with export to CSV, JSON
+        and Excel.
+      </p>
+      <ul class="stack">
+        <li>TypeScript</li><li>Supabase</li><li>REST</li><li>Web scraping</li>
+      </ul>
+      <div class="project__links">
+        <a class="link" href="https://github.com/ahmedbm068/ballouchi-scraper-dashboard">View on GitHub</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="band shell" id="experience">
+  <div class="band__head">
+    <h2>Experience</h2>
+    <p class="eyebrow">Three internships · Tunisia &amp; Germany</p>
+  </div>
+
+  <div class="roles">
+    <article class="role rise">
+      <p class="role__when">Feb – Jul 2026<br>Cologne, DE</p>
+      <div>
+        <h3 class="role__title">AI Engineer, End-of-Studies Internship</h3>
+        <p class="role__org">LEXINGTON.ai — Dr. Christof W. Miseré Law Firm</p>
+        <p class="role__what">
+          Trained and shipped three custom models behind an agentic intent-routing layer,
+          architected the FastAPI/React platform they run on, and put a trust-layer
+          regression gate in the release pipeline. Iterated directly on feedback from the
+          lawyers using it.
+        </p>
+      </div>
+    </article>
+
+    <article class="role rise">
+      <p class="role__when">Jul – Sep 2025<br>Tunis, TN</p>
+      <div>
+        <h3 class="role__title">AI Engineer, Advanced Internship</h3>
+        <p class="role__org">RHAI</p>
+        <p class="role__what">
+          Designed and built a semantic-search chatbot in Python, letting users query a
+          document base in natural language instead of by keyword, with embedding-based
+          vector retrieval using Hugging Face models.
+        </p>
+      </div>
+    </article>
+
+    <article class="role rise">
+      <p class="role__when">May – Jun 2025<br>Tunis, TN</p>
+      <div>
+        <h3 class="role__title">AI Engineer, Introductory Internship</h3>
+        <p class="role__org">Tunisie Telecom</p>
+        <p class="role__what">
+          Built an AI-assisted workflow in Python for GSM field-intervention management
+          across the national network, automating triage and assignment to cut manual
+          coordination work.
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ TOOLKIT ============ -->
+<section class="band shell" id="toolkit">
+  <div class="band__head">
+    <h2>Toolkit &amp; credentials</h2>
+    <p class="eyebrow">What I actually use</p>
+  </div>
+
+  <div class="cols">
+    <div class="col rise">
+      <h3>AI &amp; Machine learning</h3>
+      <ul>
+        <li><b>PyTorch</b>, TensorFlow</li>
+        <li><b>Hugging Face</b> transformers</li>
+        <li><b>RAG pipelines</b>, fine-tuning</li>
+        <li><b>Agentic systems</b>, LangChain, LangGraph</li>
+        <li>NLP, NLI, cross-encoders</li>
+      </ul>
+    </div>
+
+    <div class="col rise">
+      <h3>Engineering</h3>
+      <ul>
+        <li><b>Python</b>, C/C++, Java, SQL, JavaScript</li>
+        <li><b>FastAPI</b>, React</li>
+        <li><b>PostgreSQL</b>, pgvector</li>
+        <li>Docker, Git, AWS, n8n</li>
+      </ul>
+    </div>
+
+    <div class="col rise">
+      <h3>Foundations</h3>
+      <ul>
+        <li>Linear algebra, calculus</li>
+        <li>Probability, statistics</li>
+        <li>Optimization</li>
+      </ul>
+    </div>
+
+    <div class="col rise">
+      <h3>Education</h3>
+      <ul>
+        <li><b>Engineering Degree, AI &amp; Big Data</b><br>POLYTECH INTL, Tunis · 2023–2026</li>
+        <li><b>Integrated Preparatory Program, CS</b><br>ESPRIT, Tunis · 2021–2023</li>
+      </ul>
+    </div>
+
+    <div class="col rise">
+      <h3>Certifications</h3>
+      <ul>
+        <li><b>NVIDIA DLI</b> — Building RAG Agents with LLMs; Transformer-Based NLP; Fundamentals of Deep Learning</li>
+        <li><b>Oracle</b> — Agentic AI Certified Foundations</li>
+        <li><b>AWS</b> — Academy Cloud Foundations</li>
+        <li><b>Credly</b> — IT Specialist: Java, JavaScript, Cybersecurity</li>
+      </ul>
+    </div>
+
+    <div class="col rise">
+      <h3>Languages</h3>
+      <ul>
+        <li><b>Arabic</b> — native</li>
+        <li><b>French</b> — DELF B2</li>
+        <li><b>English</b> — IELTS B2</li>
+        <li><b>German</b> — A1, in progress</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact shell" id="contact">
+  <p class="eyebrow" style="margin-bottom:1rem">Contact</p>
+  <h2>Looking for AI engineering work on retrieval, agents, and evaluation.</h2>
+  <p class="lede">
+    Available immediately and open to relocation. If you are building something where
+    it matters whether the model is right, I would like to hear about it.
+  </p>
+  <div class="contact__links">
+    <a href="mailto:ahmedbm066@gmail.com">ahmedbm066@gmail.com</a>
+    <a href="https://www.linkedin.com/in/ahmed-ben-masseoud">LinkedIn</a>
+    <a href="https://github.com/ahmedbm068">GitHub</a>
+  </div>
+</section>
+
+<footer class="colophon shell">
+  <span>La Marsa, Tunis · Tunisia</span>
+  <span>Set in IBM Plex</span>
+</footer>
+
+</main>
+
+<script>
+  // Reveal on scroll. The hero animates on load; everything else waits until
+  // it is near the viewport. Skipped entirely when reduced motion is requested.
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var items = document.querySelectorAll('.rise');
+
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('shown'); });
+      return;
+    }
+
+    requestAnimationFrame(function () {
+      document.querySelectorAll('.hero .rise').forEach(function (el) {
+        el.classList.add('shown');
+      });
+    });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('shown');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+
+    items.forEach(function (el) {
+      if (!el.closest('.hero')) { io.observe(el); }
+    });
+  })();
+</script>
+
+</body>
+</html>
